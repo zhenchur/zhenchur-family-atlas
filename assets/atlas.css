@@ -140,3 +140,25 @@ button { cursor: pointer; }
 .atlas-person-card .ot-record :is(p,ul)+:is(p,ul), .atlas-person-card .ot-record details[open]>summary { margin-bottom:.22em; }
 .atlas-person-card .ot-ref-number { margin-inline-end:.4em; color:var(--muted-foreground); }
 .atlas-person-card .ot-citation { font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+.atlas-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-top: 2px solid var(--viz-series-1);
+  background: var(--muted);
+}
+.atlas-invitation-copy { display: grid; justify-items: start; gap: .55rem; }
+.atlas-invitation-copy p { max-width: 56ch; }
+.atlas-invitation-copy a { overflow-wrap: anywhere; font-weight: 550; }
+.atlas-share { display: grid; align-content: start; justify-items: start; min-width: 0; }
+.atlas-share .btn { min-height: 44px; color: var(--link); border-color: var(--link); }
+.atlas-share [hidden] { display: none; }
+#share-status:not(:empty), #share-manual { margin-top: .55rem; }
+#share-manual { width: min(100%, 24rem); }
+@media (max-width: 640px) {
+  .atlas-invitation { flex-direction: column; align-items: stretch; }
+}
