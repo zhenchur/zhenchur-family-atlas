@@ -17,7 +17,10 @@
  const index=new Map(data.people.map(p=>[p.id,norm([p.name,p.displayFamily,p.form.given,p.form.familyName,p.form.patronymic,...(p.form.patronymicVariants||[]),...p.aliases].filter(Boolean).join(' '))]))
  function selectedFromUrl(){
    const id=new URLSearchParams(location.hash.slice(1)).get('person')
-   return people.has(id)?id:'f-konstantin'
+   const canonical=data.personRedirects?.[id]||id
+   if(!people.has(canonical))return 'f-konstantin'
+   if(canonical!==id)history.replaceState(null,'',personUrl(canonical))
+   return canonical
  }
  function personUrl(id){return '#person='+encodeURIComponent(id)}
  function signal(recenter){
@@ -52,6 +55,10 @@
    const label=own?(rec.familyLabel||'Записи для сопоставления с семейным рассказом'):rec.status
    item.append(heading,mk('p',label,'text-small ot-dim'))
    const sources=p.sourceLists?.[id]||rec.sources
+   if(!sources.length){
+     item.append(mk('p',rec.basis),mk('p',rec.limit,'text-small ot-dim'))
+     return item
+   }
    const links=mk('ul')
    for(const s of sources){const li=mk('li');li.append(sourceLink(s));links.append(li)}
    item.append(links)
