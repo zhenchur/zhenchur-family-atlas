@@ -6,28 +6,9 @@
 #one-family .ot-header small,#one-family .ot-dim{color:var(--muted-foreground)}
 #one-family .ot-body{gap:var(--font-size-base)}
 #one-family .ot-header h2,#one-family .ot-body h2,#one-family .ot-body h3{overflow-wrap:anywhere}
-#one-family .ot-marks{display:flex;align-items:center;gap:.5em 1em;flex-wrap:wrap}
-#one-family .ot-marks span{display:inline-flex;align-items:center;gap:.45em}
-#one-family .ot-marks i{width:1.55em;border-top:1px solid var(--foreground)}
-#one-family .ot-marks .ot-guess{border-top-style:dashed}
-#one-family .ot-marks .ot-other{border-top-style:dotted}
 #one-family .ot-option-list{display:flex;flex-wrap:wrap;gap:.3em .95em;padding:0;margin:0;list-style:none}
 #one-family .ot-person-link{overflow-wrap:anywhere;text-underline-offset:.16em}
 #one-family .ot-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:var(--font-size-base)}
-#one-family .ot-card-head{display:grid;gap:.32em}
-#one-family .ot-group p,#one-family .ot-body p{margin:0;overflow-wrap:anywhere}
-#one-family .ot-tag{display:inline-flex;gap:.5em;align-items:center;color:var(--muted-foreground)}
-#one-family .ot-tag i{width:.65em;height:.65em;border-radius:100%;background:var(--viz-series-1)}
-#one-family .ot-tag[data-evidence=possible] i{background:var(--viz-series-2)}
-#one-family .ot-tag[data-evidence=separate] i,#one-family .ot-tag[data-evidence=namesake] i{background:var(--muted-foreground)}
-#one-family .ot-entries{display:grid;gap:.5em;margin:0;padding:0;list-style:none}
-#one-family .ot-entries li{display:grid;gap:.1em;min-width:0}
-#one-family .ot-cross{font-weight:500}
-#one-family .ot-docs{display:grid;gap:.75em}
-#one-family .ot-docs article{border-top:1px solid var(--border);padding-block-start:.45em;display:grid;gap:.4em}
-#one-family .ot-docs ul{padding-inline-start:1.2em;margin:0;overflow-wrap:anywhere}
-#one-family .ot-docs li+li{margin-top:.2em}
-#one-family .ot-docs summary{cursor:pointer}
 @media(max-width:560px){#one-family .ot-headline,#one-family .ot-grid{grid-template-columns:minmax(0,1fr)}}
 
 
@@ -118,9 +99,6 @@ button { cursor: pointer; }
 .text-small { font-size: .85rem; line-height: 1.45; }
 .card { background: var(--paper); border: 1px solid var(--border); border-radius: .85rem; padding: clamp(14px, 2vw, 27px); }
 #one-family .ot-headline { border-bottom: 1px solid var(--border); padding-bottom: 1.1rem; }
-#one-family .ot-card-head { border-bottom: 1px solid var(--border); padding-bottom: .9rem; }
-#one-family .ot-entries li+li { margin-top: .22rem; }
-#one-family .ot-entries li a { font-weight: 550; }
 #one-geo .og-viewport { border: 1px solid var(--border); border-radius: .65rem; }
 #one-geo .og-credit a { color: inherit; }
 @media (min-width: 1120px) {
@@ -137,3 +115,28 @@ button { cursor: pointer; }
   #one-family .ot-headline { gap: .85rem; }
   .btn { min-height: 44px; min-width: 44px; }
 }
+
+.atlas-person-card { min-width:0; display:grid; gap:var(--font-size-base); overflow-wrap:anywhere; }
+.atlas-person-card [hidden] { display:none!important; }
+.atlas-person-card :is(h2,h3,h4,p,ul) { margin:0; }
+.atlas-person-card .ot-card-head, .atlas-person-card .ot-group { display:grid; gap:.4em; min-width:0; }
+.atlas-person-card .ot-dim { color:var(--muted-foreground); }
+.atlas-person-card .ot-tag { display:flex; align-items:center; gap:.45em; color:var(--muted-foreground); }
+.atlas-person-card .ot-tag i { width:.6em; height:.6em; border-radius:50%; flex:none; background:var(--muted-foreground); }
+.atlas-person-card .ot-tag[data-evidence=family] i { background:var(--viz-series-1); }
+.atlas-person-card .ot-tag[data-evidence=possible] i { background:var(--viz-series-2); }
+.atlas-person-card #ot-links { display:grid; gap:.75em; }
+.atlas-person-card .ot-rel-group h4 { font-weight:500; margin:0 0 .25em; }
+.atlas-person-card .ot-entries { list-style:none; padding:0; display:grid; gap:.28em; }
+.atlas-person-card #ot-links .ot-entries li { display:block; margin:0; }
+.atlas-person-card .ot-entries a[data-target] { text-underline-offset:.14em; }
+.atlas-person-card .ot-person-context { display:block; }
+.atlas-person-card #ot-locations li { display:grid; gap:.05em; }
+.atlas-person-card .ot-cross { font-weight:500; }
+.atlas-person-card .ot-docs { display:grid; gap:.16em; }
+.atlas-person-card .ot-record { border-top:1px solid var(--border); padding:.34em 0; }
+.atlas-person-card .ot-record summary { cursor:pointer; }
+.atlas-person-card .ot-record ul { padding-inline-start:1.25em; }
+.atlas-person-card .ot-record :is(p,ul)+:is(p,ul), .atlas-person-card .ot-record details[open]>summary { margin-bottom:.22em; }
+.atlas-person-card .ot-ref-number { margin-inline-end:.4em; color:var(--muted-foreground); }
+.atlas-person-card .ot-citation { font-variant-numeric:tabular-nums; white-space:nowrap; }

@@ -17,10 +17,13 @@
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
  let selected=null,neighbours=new Map(),matches=null,camera={z:1,cx:600,cy:300},w=0,h=0,gh=0,unit=1,pending=false,lastLayout=new Map();
  const known=records.filter(r=>r.q),unknown=records.filter(r=>!r.q);
+ function markerLabel(r){
+  const place=places.get(r.key)?.name||'Место неизвестно';
+  return [r.person.name,place,r.person.disambiguator].filter(Boolean).join(' · ');
+ }
  function makeMarker(r){
-  const pl=places.get(r.key)?.name||'Место неизвестно';
-  const a=create('a',{href:'#one-geo',class:'og-person','aria-label':r.person.name+' · '+pl});
-  a.dataset.person=r.pid;a.dataset.place=r.key;a.dataset.tooltip=r.person.name;
+  const a=create('a',{href:'#one-geo',class:'og-person','aria-label':markerLabel(r)});
+  a.dataset.person=r.pid;a.dataset.place=r.key;a.dataset.tooltip=markerLabel(r);
   a.append(create('circle',{r:7.5,fill:'transparent',class:'og-hit'}),create('circle',{r:6.2,class:'og-halo'}),create('circle',{r:3.7,class:'og-disc'}));
   points.append(a);elements.set(r.pid,a);
  }
@@ -161,7 +164,7 @@
  host.addEventListener('one-highlight',e=>highlight(e.detail||{}));
  function choose(id){const r=recordById.get(id);if(!r)return;selected=id;selection.textContent=r.person.name;host.dispatchEvent(new CustomEvent('one-person',{detail:{id,placeId:r.key}}));requestDraw();}
  map.addEventListener('click',e=>{const a=e.target.closest('[data-person]');if(a){e.preventDefault();if(!suppressClick)choose(a.dataset.person);}});
- function read(id){const r=recordById.get(id);if(!r)return;tip.textContent=r.person.name+' · '+(places.get(r.key)?.name||'Место неизвестно');tip.hidden=false;}
+ function read(id){const r=recordById.get(id);if(!r)return;tip.textContent=markerLabel(r);tip.hidden=false;}
  function clearTip(){tip.hidden=true;}
  map.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const a=e.target.closest('[data-person]');if(a&&!pointers.size)read(a.dataset.person);});
  map.addEventListener('pointerout',e=>{if(e.target.closest('[data-person]')!==e.relatedTarget?.closest?.('[data-person]'))clearTip();});
