@@ -14,7 +14,7 @@
  let selected='f-konstantin', matches=null
  const mk=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e}
  const norm=value=>String(value||'').toLowerCase().replaceAll('ё','е').replaceAll('ł','l').normalize('NFD').replace(/\p{M}+/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
- const index=new Map(data.people.map(p=>[p.id,norm([p.name,p.displayFamily,p.form.given,p.form.familyName,p.form.patronymic,...p.aliases].filter(Boolean).join(' '))]))
+ const index=new Map(data.people.map(p=>[p.id,norm([p.name,p.displayFamily,p.form.given,p.form.familyName,p.form.patronymic,...(p.form.patronymicVariants||[]),...p.aliases].filter(Boolean).join(' '))]))
  function selectedFromUrl(){
    const id=new URLSearchParams(location.hash.slice(1)).get('person')
    return people.has(id)?id:'f-konstantin'
@@ -49,7 +49,7 @@
  function docBlock(p,id){
    const rec=records[id],item=mk('article'), heading=mk('p',rec.title,'ot-cross')
    const own=p.status==='family'
-   const label=own?'Записи для сопоставления с семейным рассказом':rec.status
+   const label=own?(rec.familyLabel||'Записи для сопоставления с семейным рассказом'):rec.status
    item.append(heading,mk('p',label,'text-small ot-dim'))
    const sources=p.sourceLists?.[id]||rec.sources
    const links=mk('ul')
@@ -66,6 +66,7 @@
    const tag=get('#ot-tag');tag.dataset.evidence=p.status;tag.querySelector('span').textContent=status[p.status]
    const nameNote=get('#ot-name-note')
    nameNote.textContent=p.form.note||'';nameNote.hidden=!nameNote.textContent
+   if(p.form.languageSource)nameNote.append(document.createTextNode(' '),sourceLink(p.form.languageSource))
    const alias=get('#ot-alias')
    const variants=p.aliases.filter(x=>x!==p.name && !p.name.includes('('+x+')'))
    alias.textContent=variants.length?'Другие написания и семейные формы: '+variants.join(' · '):'';alias.hidden=!variants.length
